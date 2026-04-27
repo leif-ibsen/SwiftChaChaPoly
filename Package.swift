@@ -19,6 +19,7 @@ let package = Package(
             dependencies: []),
         .testTarget(
             name: "SwiftChaChaPolyTests",
-            dependencies: ["SwiftChaChaPoly"]),
+            dependencies: ["SwiftChaChaPoly"],
+            resources: [.copy("Resources/Wycheproof.rsp")]),
     ]
 )

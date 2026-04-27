@@ -4,8 +4,8 @@ Encryption and decryption speed
 
 ## 
 
-The encryption and decryption speed was measured on a iMac 2021, Apple M1 chip. The results are:
+The encryption and decryption speed was measured on a MacBook Pro 2024, Apple M3 chip.
 
-* Encryption: 290 MBytes / sec (11 cycles / byte)
-* Decryption: 290 MBytes / sec (11 cycles / byte)
+* Encryption: 408 MBytes / sec
+* Decryption: 411 MBytes / sec
 

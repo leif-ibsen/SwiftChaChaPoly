@@ -44,7 +44,7 @@ To use SwiftChaChaPoly, in your project *Package.swift* file add a dependency li
 
 ```swift
 dependencies: [
-  .package(url: "https://github.com/leif-ibsen/SwiftChaChaPoly", from: "2.4.0"),
+  .package(url: "https://github.com/leif-ibsen/SwiftChaChaPoly", from: "2.5.0"),
 ]
 ```
 
