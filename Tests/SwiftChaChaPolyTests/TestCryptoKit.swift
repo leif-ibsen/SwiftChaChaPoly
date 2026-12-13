@@ -5,11 +5,12 @@
 //  Created by Leif Ibsen on 12/09/2023.
 //
 
-import XCTest
+import Testing
 @testable import SwiftChaChaPoly
 import CryptoKit
+import Foundation
 
-final class TestCryptoKit: XCTestCase {
+@Suite struct TestCryptoKit {
 
     func randomBytes(_ bytes: inout Bytes) {
         guard SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes) == errSecSuccess else {
@@ -20,7 +21,7 @@ final class TestCryptoKit: XCTestCase {
     let msg = Bytes("Hi, there".utf8)
     let aad = Bytes("The AAD".utf8)
     
-    func test1() throws {
+    @Test func test1() throws {
 
         // CryptoKit seals, SwiftChaChaPoly decrypts
 
@@ -34,11 +35,11 @@ final class TestCryptoKit: XCTestCase {
         let chacha = try ChaChaPoly(key, nonce)
         var ct = Bytes(box.ciphertext)
         let ok = chacha.decrypt(&ct, Bytes(box.tag), aad)
-        XCTAssertTrue(ok)
-        XCTAssertEqual(msg, ct)
+        #expect(ok)
+        #expect(msg == ct)
     }
 
-    func test2() throws {
+    @Test func test2() throws {
 
         // SwiftChaChaPoly encrypts, CryptoKit opens
 
@@ -54,7 +55,7 @@ final class TestCryptoKit: XCTestCase {
         let ckNonce = try CryptoKit.ChaChaPoly.Nonce(data: nonce)
         let box = try CryptoKit.ChaChaPoly.SealedBox(nonce: ckNonce, ciphertext: ct, tag: tag)
         let ct1 = try CryptoKit.ChaChaPoly.open(box, using: ckKey, authenticating: aad)
-        XCTAssertEqual(msg, Bytes(ct1))
+        #expect(msg == Bytes(ct1))
     }
 
 }

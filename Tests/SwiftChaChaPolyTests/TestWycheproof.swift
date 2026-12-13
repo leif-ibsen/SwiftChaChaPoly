@@ -5,12 +5,13 @@
 //  Created by Leif Ibsen on 12/09/2023.
 //
 
-import XCTest
+import Testing
 @testable import SwiftChaChaPoly
+import Foundation
 
 // Test vectors from project Wycheproof - chacha20_poly1305_test.json
 
-final class TestWycheproof: XCTestCase {
+@Suite struct TestWycheproof {
 
     static func hex2bytes(_ x: String) -> Bytes {
         let b = [Byte](x.utf8)
@@ -23,7 +24,7 @@ final class TestWycheproof: XCTestCase {
         return bytes
     }
 
-    override func setUpWithError() throws {
+    init() throws {
         let url = Bundle.module.url(forResource: "Wycheproof", withExtension: "rsp")!
         makeTests(try Data(contentsOf: url))
     }
@@ -52,7 +53,7 @@ final class TestWycheproof: XCTestCase {
     
     var tests: [chaChaPolyTest] = []
     
-    func makeTests(_ data: Data) {
+    mutating func makeTests(_ data: Data) {
         let s = String(decoding: data, as: UTF8.self)
         var lines = s.components(separatedBy: .newlines)
         var i = 0
@@ -78,36 +79,36 @@ final class TestWycheproof: XCTestCase {
         }
     }
 
-    func test() throws {
+    @Test func test() throws {
         for t in tests {
             let chaChaPoly = try ChaChaPoly(t.key, t.iv)
             var ct = t.msg
             let tag = chaChaPoly.encrypt(&ct, t.aad)
             if t.result == "valid" {
-                XCTAssertEqual(tag, t.tag)
-                XCTAssertTrue(chaChaPoly.decrypt(&ct, t.tag, t.aad))
-                XCTAssertEqual(ct, t.msg)
+                #expect(tag == t.tag)
+                #expect(chaChaPoly.decrypt(&ct, t.tag, t.aad))
+                #expect(ct == t.msg)
             } else {
-                XCTAssertNotEqual(tag, t.tag)
-                XCTAssertFalse(chaChaPoly.decrypt(&ct, t.tag, t.aad))
+                #expect(tag != t.tag)
+                #expect(!chaChaPoly.decrypt(&ct, t.tag, t.aad))
             }
         }
     }
 
-    func testException() throws {
+    @Test func testException() throws {
         do {
             let _ = try ChaChaPoly(Bytes(repeating: 1, count: 10), Bytes(repeating: 1, count: 12))
-            XCTFail("Expected Ex.keySize exception")
+            #expect(Bool(false), "Expected Ex.keySize exception")
         } catch ChaChaPoly.Ex.keySize {
         } catch {
-            XCTFail("Expected Ex.keySize exception")
+            #expect(Bool(false), "Expected Ex.keySize exception")
         }
         do {
             let _ = try ChaChaPoly(Bytes(repeating: 1, count: 32), Bytes(repeating: 1, count: 10))
-            XCTFail("Expected Ex.nonceSize exception")
+            #expect(Bool(false), "Expected Ex.nonceSize exception")
         } catch ChaChaPoly.Ex.nonceSize {
         } catch {
-            XCTFail("Expected Ex.nonceSize exception")
+            #expect(Bool(false), "Expected Ex.nonceSize exception")
         }
     }
 

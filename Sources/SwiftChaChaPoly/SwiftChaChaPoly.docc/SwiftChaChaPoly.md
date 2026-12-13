@@ -44,14 +44,14 @@ To use SwiftChaChaPoly, in your project *Package.swift* file add a dependency li
 
 ```swift
 dependencies: [
-  .package(url: "https://github.com/leif-ibsen/SwiftChaChaPoly", from: "2.5.0"),
+  .package(url: "https://github.com/leif-ibsen/SwiftChaChaPoly", from: "2.6.0"),
 ]
 ```
 
 SwiftChaChaPoly itself does not depend on other packages.
 
 > Important:
-SwiftChaChaPoly requires Swift 5.0. It also requires that the `Int` and `UInt` types be 64 bit types.
+SwiftChaChaPoly requires Swift 6. It also requires that the `Int` and `UInt` types be 64 bit types.
 
 ## Topics
 

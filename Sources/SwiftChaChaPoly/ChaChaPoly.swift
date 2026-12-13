@@ -12,7 +12,7 @@ public typealias Byte = UInt8
 public typealias Bytes = [UInt8]
 
 /// The ChaChaPoly structure
-public struct ChaChaPoly {
+public struct ChaChaPoly: Sendable {
     
     // MARK: Exceptions
 
